@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo responsivo de peças automotivas desenvolvido com CSS Grid.">
+    <title>Atividade  - Responsivo - GRID CSS</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="cabecalho__conteudo">
+            <a class="marca" href="#inicio" aria-label="Página inicial AutoParts">
+                <img class="marca__logo" src="assets/img/logo.png" alt="Logo AutoParts">
+                <span class="marca__nome">Atividade  - Responsivo - GRID CSS</span>
+            </a>
+
+            <form class="busca" role="search">
+                <label class="sr-only" for="campo-busca">Buscar produto</label>
+                <input id="campo-busca" type="search" placeholder="Buscar peça...">
+                <button type="submit" aria-label="Buscar">
+                    <span class="icone-busca" aria-hidden="true"></span>
+                </button>
+            </form>
+
+            <nav class="menu" aria-label="Navegação principal">
+                <a href="#catalogo">Catálogo</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="inicio">
+        <section class="catalogo" id="catalogo" aria-labelledby="titulo-catalogo">
+            <div class="secao-titulo">
+                <div>
+                    <p class="secao-titulo__rotulo">NOSSO CATÁLOGO</p>
+                    <h2 id="titulo-catalogo">Produtos em destaque</h2>
+                </div>
+            </div>
+
+            <div class="grade-produtos">
+                <article class="produto">
+                    <div class="produto__imagem">
+                        <img src="assets/img/amortecedor.png" alt="Amortecedores automotivos">
+                    </div>
+                    <div class="produto__conteudo">
+                        <h3>Amortecedor</h3>
+                        <p>Suspensão e estabilidade para uma condução mais segura.</p>
+                        <a href="#contato">Consultar produto</a>
+                    </div>
+                </article>
+
+                <article class="produto">
+                    <div class="produto__imagem">
+                        <img src="assets/img/banco.jpeg" alt="Banco automotivo preto">
+                    </div>
+                    <div class="produto__conteudo">
+                        <h3>Banco automotivo</h3>
+                        <p>Conforto, acabamento e apoio para o interior do veículo.</p>
+                        <a href="#contato">Consultar produto</a>
+                    </div>
+                </article>
+
+                <article class="produto">
+                    <div class="produto__imagem">
+                        <img src="assets/img/cinto.jpeg" alt="Cinto de segurança automotivo">
+                    </div>
+                    <div class="produto__conteudo">
+                        <h3>Cinto de segurança</h3>
+                        <p>Componente essencial para proteção dos ocupantes.</p>
+                        <a href="#contato">Consultar produto</a>
+                    </div>
+                </article>
+
+                <article class="produto">
+                    <div class="produto__imagem">
+                        <img src="assets/img/farol.png" alt="Farol dianteiro automotivo">
+                    </div>
+                    <div class="produto__conteudo">
+                        <h3>Farol dianteiro</h3>
+                        <p>Iluminação frontal com encaixe e acabamento automotivo.</p>
+                        <a href="#contato">Consultar produto</a>
+                    </div>
+                </article>
+
+                <article class="produto">
+                    <div class="produto__imagem">
+                        <img src="assets/img/freio.png" alt="Disco e pinça de freio">
+                    </div>
+                    <div class="produto__conteudo">
+                        <h3>Conjunto de freio</h3>
+                        <p>Disco e pinça para desempenho eficiente nas frenagens.</p>
+                        <a href="#contato">Consultar produto</a>
+                    </div>
+                </article>
+
+                <article class="produto">
+                    <div class="produto__imagem">
+                        <img src="assets/img/motor.jpeg" alt="Motor automotivo">
+                    </div>
+                    <div class="produto__conteudo">
+                        <h3>Motor</h3>
+                        <p>Conjunto mecânico para aplicações e projetos automotivos.</p>
+                        <a href="#contato">Consultar produto</a>
+                    </div>
+                </article>
+
+                <article class="produto">
+                    <div class="produto__imagem">
+                        <img src="assets/img/roda.png" alt="Roda de liga leve">
+                    </div>
+                    <div class="produto__conteudo">
+                        <h3>Roda de liga leve</h3>
+                        <p>Visual esportivo e estrutura para diferentes configurações.</p>
+                        <a href="#contato">Consultar produto</a>
+                    </div>
+                </article>
+
+                <article class="produto">
+                    <div class="produto__imagem">
+                        <img src="assets/img/volante.png" alt="Volante automotivo preto">
+                    </div>
+                    <div class="produto__conteudo">
+                        <h3>Volante</h3>
+                        <p>Ergonomia e controle para o posto de condução.</p>
+                        <a href="#contato">Consultar produto</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="sobre" id="sobre">
+            <div>
+                <p class="secao-titulo__rotulo">SOBRE</p>
+                <h2>Catálogo simples, direto e responsivo</h2>
+            </div>
+            <p>Este modelo foi estruturado com CSS Grid para se adaptar a telas grandes, tablets e celulares, mantendo a organização do catálogo e a leitura dos produtos.</p>
+        </section>
+    </main>
+
+    <footer class="rodape" id="contato">
+        <div class="rodape__conteudo">
+            <div>
+                <h2>AutoParts</h2>
+                <p>Rua Exemplo, 123<br>Cidade - SC</p>
+            </div>
+
+            <div class="rodape__contato">
+                <span>Atendimento</span>
+                <strong>(99) 9999-9999</strong>
+                <a href="mailto:contato@autoparts.com.br">contato@autoparts.com.br</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
