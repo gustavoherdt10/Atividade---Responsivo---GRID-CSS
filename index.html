@@ -10,6 +10,12 @@
 <body>
     <header class="cabecalho">
         <div class="cabecalho__conteudo">
+            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="menu-principal" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
             <a class="marca" href="#inicio" aria-label="Página inicial AutoParts">
                 <img class="marca__logo" src="assets/img/logo.png" alt="Logo AutoParts">
                 <span class="marca__nome">Atividade  - Responsivo - GRID CSS</span>
@@ -23,7 +29,7 @@
                 </button>
             </form>
 
-            <nav class="menu" aria-label="Navegação principal">
+            <nav class="menu" id="menu-principal" aria-label="Navegação principal">
                 <a href="#catalogo">Catálogo</a>
                 <a href="#sobre">Sobre</a>
                 <a href="#contato">Contato</a>
@@ -146,5 +152,26 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        const botaoMenu = document.querySelector('.menu-toggle');
+        const menu = document.querySelector('.menu');
+
+        botaoMenu.addEventListener('click', () => {
+            const aberto = menu.classList.toggle('menu--aberto');
+            botaoMenu.classList.toggle('menu-toggle--aberto', aberto);
+            botaoMenu.setAttribute('aria-expanded', aberto);
+            botaoMenu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+        });
+
+        menu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('menu--aberto');
+                botaoMenu.classList.remove('menu-toggle--aberto');
+                botaoMenu.setAttribute('aria-expanded', 'false');
+                botaoMenu.setAttribute('aria-label', 'Abrir menu');
+            });
+        });
+    </script>
 </body>
 </html>

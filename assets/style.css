@@ -181,6 +181,30 @@ input {
     width: 100%;
 }
 
+/* BOTÃO HAMBÚRGUER - oculto no desktop */
+.menu-toggle {
+    display: none;
+    grid-area: toggle;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    place-items: center;
+    align-content: center;
+    gap: 5px;
+    padding: 8px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background: var(--cor-texto);
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
 /* CATÁLOGO - CSS GRID */
 .catalogo {
     width: min(100% - 32px, var(--largura-maxima));
@@ -368,12 +392,30 @@ input {
 @media (max-width: 650px) {
     .cabecalho__conteudo {
         width: min(100% - 24px, var(--largura-maxima));
-        grid-template-columns: 1fr;
+        grid-template-columns: 44px 1fr 44px;
         grid-template-areas:
-            "marca"
-            "busca"
-            "menu";
+            "toggle marca ."
+            "busca busca busca"
+            "menu menu menu";
         gap: 14px;
+    }
+
+    .menu-toggle {
+        display: grid;
+        justify-self: start;
+        align-self: center;
+    }
+
+    .menu-toggle--aberto span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle--aberto span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle--aberto span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
     }
 
     .marca {
@@ -390,27 +432,28 @@ input {
     }
 
     .menu {
+        display: none;
         width: 100%;
         justify-self: stretch;
-        justify-content: center;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 1fr;
         grid-auto-flow: initial;
         gap: 8px;
-        text-align: center;
+        text-align: left;
+        padding-top: 4px;
+    }
+
+    .menu.menu--aberto {
+        display: grid;
     }
 
     .menu a {
-        padding: 10px 6px;
+        padding: 12px 14px;
         border-radius: 8px;
         background: #f3f3f3;
     }
 
-    .banner {
-        min-height: 360px;
-    }
-
-    .banner__conteudo {
-        padding-block: 46px;
+    .menu a::after {
+        display: none;
     }
 
     .catalogo {
@@ -427,12 +470,6 @@ input {
         grid-template-rows: 240px 1fr;
     }
 
-    .sobre {
-        width: min(100% - 24px, var(--largura-maxima));
-        padding: 24px;
-        margin-bottom: 50px;
-    }
-
     .rodape__conteudo {
         width: min(100% - 24px, var(--largura-maxima));
         grid-template-columns: 1fr;
@@ -447,10 +484,6 @@ input {
 }
 
 @media (max-width: 390px) {
-    .menu {
-        grid-template-columns: 1fr;
-    }
-
     .produto {
         grid-template-rows: 210px 1fr;
     }
